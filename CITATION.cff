@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it and retain third-party dataset attribution."
+title: "Entropy: an exploratory VHH binding and crowding model"
+type: software
+authors:
+  - alias: Shirosaru
+license: Apache-2.0
+repository-code: "https://github.com/Shirosaru/Entropy"
+abstract: >-
+  An exploratory 2D/3D model of VHH transport and binding with screened
+  electrostatics, patch orientation, crowding, and tensor-based diagnostics.
+  It does not ingest protein sequences or predict real binding affinity.
+  Public experimental data are separately attributed.
+keywords:
+  - molecular dynamics
+  - VHH
+  - crowding
+  - binding
+  - open science

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entropy-binding"
+version = "0.1.0"
+description = "Illustrative 2D and 3D VHH binding, flow, and crowding models"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.scripts]
+entropy = "entropy.cli:main"
+
+[tool.setuptools]
+packages = ["entropy"]
