@@ -6,3 +6,4 @@ dist/
 /crowded.svg
 /tensors.npz
 /embeddings.npz
+/1mel_embeddings.npz

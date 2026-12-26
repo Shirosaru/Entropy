@@ -36,6 +36,15 @@ class SequenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sequence file not found: missing.fasta"):
             load_sequence("missing.fasta")
 
+    def test_real_pdb_example_sequences(self):
+        root = Path(__file__).resolve().parents[1] / "data" / "examples"
+        combined = parse_fasta((root / "1mel.fasta").read_text())
+        self.assertEqual([len(sequence) for _, sequence in combined], [148, 129])
+        self.assertEqual(load_sequence(str(root / "1mel_vhh.fasta")), combined[0][1])
+        self.assertEqual(load_sequence(str(root / "1mel_lysozyme.fasta")), combined[1][1])
+        self.assertIn("Camelus dromedarius", combined[0][0])
+        self.assertIn("Gallus gallus", combined[1][0])
+
     def test_sequence_cli_and_simulation_integration(self):
         command = [sys.executable, "-m", "entropy.sequence", "KKK"]
         result = subprocess.run(command, capture_output=True, text=True, check=True)

@@ -68,6 +68,21 @@ The repository includes [sequence.fasta](sequence.fasta) as a clearly
 labeled synthetic example, not a real VHH. Replace it with your own FASTA
 file when running the commands; a missing FASTA path is reported explicitly.
 
+For a real published VHH–antigen example, use
+[1MEL](data/examples/SOURCES.md): a camel single-domain antibody (cAb-Lys3)
+and chicken lysozyme, from a 2.50 Å crystal structure. The combined FASTA
+and individual FASTAs are in [data/examples](data/examples).
+
+```bash
+python -m entropy.sequence data/examples/1mel.fasta
+python -m entropy.sequence data/examples/1mel.fasta --embeddings --output 1mel_embeddings.npz
+python -m entropy --dimensions 3 --vhhs 1000 --steps 500 --vhh-sequence data/examples/1mel_vhh.fasta --receptor-sequence data/examples/1mel_lysozyme.fasta
+```
+
+This provides real sequences and a structural complex, not a measured
+affinity or a sequence-to-interface prediction. The PDB example is
+attributed separately; it does not replace the synthetic smoke test.
+
 Sequence-derived charges are approximate, pH-dependent net-charge estimates
 using fixed pKa values and terminal charges, not measured effective charges
 at a binding interface. They are a baseline for the existing coarse-grained
