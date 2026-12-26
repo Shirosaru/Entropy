@@ -19,7 +19,8 @@ its own attribution and license; do not relabel it as project-owned.
 
 - Reproduce the published commands and report seeds, versions, and outcomes.
 - Propose sequence-aware models or public sequence/structure datasets with
-  explicit licenses and provenance. The current model does not read sequences.
+  explicit licenses and provenance. The model now reads sequences and can
+  compute optional local ESM2 embeddings; affinity prediction remains open.
 - Suggest targeted, affordable experimental controls or openly share
   permitted measurements that could falsify a model prediction.
 - Check mathematical assumptions, numerical stability, and data quality.

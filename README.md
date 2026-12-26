@@ -14,8 +14,10 @@ binding and motion in crowded environments without first mapping every
 component of a cell. Public sequence and structure data can support
 computational hypotheses, and targeted experiments can test them. Sequence
 generation is not equivalent to biological validation: the current model
-does not ingest sequences, predict VHH affinity, or establish a cellular
-mechanism. It currently uses effective charges and an illustrative receptor.
+does not predict VHH affinity or establish a cellular mechanism. It can now
+ingest canonical sequences, estimate coarse charge, and optionally compute
+local ESM2 protein-language-model embeddings. The default receptor remains
+illustrative; embeddings are not automatically converted to binding affinity.
 Collaborators are welcome to help add sequence-aware inputs, matched
 experimental controls, and independent tests. Please report negative
 results and uncertainty as openly as positive results.
@@ -51,6 +53,40 @@ python -m entropy.compare --seeds 42,43,44 --vhhs 2000 --crowders 500 --box 60 -
 python -m unittest discover -s tests
 lean proofs/Geometry.lean
 ```
+
+## Sequence inputs and protein language models
+
+Use an inline canonical amino-acid sequence or a FASTA file:
+
+```bash
+python -m entropy.sequence "ACDEFGHIKLMNPQRSTVWY"
+python -m entropy.sequence sequence.fasta --ph 7.4
+python -m entropy --dimensions 3 --vhhs 1000 --steps 500 --vhh-sequence "KKK" --receptor-sequence "DDD"
+```
+
+Sequence-derived charges are approximate, pH-dependent net-charge estimates
+using fixed pKa values and terminal charges, not measured effective charges
+at a binding interface. They are a baseline for the existing coarse-grained
+model; the sequence is not used to infer a receptor binding site, structure,
+or affinity. The VHH sequence sets a fixed charge for all VHHs; the receptor
+sequence sets one receptor charge. The default remains unchanged when no
+sequence is provided.
+
+To compute **local** ESM2 residue and pooled embeddings:
+
+```bash
+python -m pip install -e '.[protein-lm]'
+python -m entropy.sequence sequence.fasta --embeddings --output embeddings.npz
+```
+
+The default model is `facebook/esm2_t6_8M_UR50D`. The first run downloads
+public model weights; inference runs locally and does not upload your
+sequences. The NPZ contains `ids`, `sequences`, `model`, `residue_0`,
+`pooled_0`, and so on, indexed in FASTA order. `--model` can select another
+ESM2-compatible model; `--device cpu` is the default. ESM2 embeddings are
+not a binding-energy prediction or a structure. A general language model
+can help design and test the pipeline, but it does not replace a
+protein-specific model, experimental labels, or a held-out benchmark.
 
 The default is 1,000 VHHs, a 100 nm square, and 50 ns. The command prints JSON;
 `--help` lists options. A snapshot is optional and has blue negative VHHs, red

@@ -9,7 +9,8 @@ repository-code: "https://github.com/Shirosaru/Entropy"
 abstract: >-
   An exploratory 2D/3D model of VHH transport and binding with screened
   electrostatics, patch orientation, crowding, and tensor-based diagnostics.
-  It does not ingest protein sequences or predict real binding affinity.
+  It can ingest protein sequences and compute optional local ESM2 embeddings,
+  but does not predict real binding affinity.
   Public experimental data are separately attributed.
 keywords:
   - molecular dynamics

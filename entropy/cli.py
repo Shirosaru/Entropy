@@ -9,6 +9,7 @@ import sys
 import numpy as np
 
 from .model import Parameters, run
+from .sequence import load_sequence, net_charge
 from .tensor3d import TensorParameters, run as run_tensor
 
 
@@ -61,6 +62,10 @@ def argument_parser():
                         help="local mobility strength in [0,1) (3D; default: 0)")
     parser.add_argument("--charges", default="-1,0,1",
                         help="comma-separated effective VHH charges; sampled uniformly (default: -1,0,1)")
+    parser.add_argument("--vhh-sequence", help="VHH sequence or single-record FASTA; derives approximate net charge")
+    parser.add_argument("--receptor-sequence", help="receptor sequence or single-record FASTA; derives approximate net charge")
+    parser.add_argument("--sequence-ph", type=float, default=7.4,
+                        help="pH for sequence-derived charge estimates (default: 7.4)")
     parser.add_argument("--trajectory", metavar="CSV",
                         help="stream positions and patch orientations to a CSV (can be large)")
     parser.add_argument("--snapshot", metavar="SVG", help="write a final-frame SVG")
@@ -145,7 +150,19 @@ def main(argv=None):
             if value != default:
                 parser.error(f"--{name.replace('_', '-')} requires --dimensions 3")
     try:
-        charges = tuple(float(value) for value in args.pop("charges").split(","))
+        charge_text = args.pop("charges")
+        charges = tuple(float(value) for value in charge_text.split(","))
+        vhh_sequence = args.pop("vhh_sequence")
+        receptor_sequence = args.pop("receptor_sequence")
+        ph = args.pop("sequence_ph")
+        if vhh_sequence:
+            if charge_text != "-1,0,1":
+                raise ValueError("--vhh-sequence cannot be combined with explicit --charges")
+            charges = (net_charge(load_sequence(vhh_sequence), ph),)
+        if receptor_sequence:
+            if args["receptor_charge"] != 2.0:
+                raise ValueError("--receptor-sequence cannot be combined with explicit --receptor-charge")
+            args["receptor_charge"] = net_charge(load_sequence(receptor_sequence), ph)
         p = (Parameters if dimensions == 2 else TensorParameters)(charges=charges, **args)
     except ValueError as error:
         parser.error(str(error))
@@ -195,6 +212,10 @@ def main(argv=None):
                                     orientations=state.orientations, charges=state.charges, crowders=state.crowders)
         except OSError as error:
             parser.exit(1, f"error writing tensors: {error}\n")
+    if vhh_sequence or receptor_sequence:
+        statistics["sequence_ph"] = ph
+        statistics["sequence_vhh_applied"] = bool(vhh_sequence)
+        statistics["sequence_receptor_applied"] = bool(receptor_sequence)
     print(json.dumps(statistics, indent=2, sort_keys=True, allow_nan=False))
     return 0
 

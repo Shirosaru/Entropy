@@ -4,6 +4,11 @@ This document describes the 3D model in [tensor3d.py](entropy/tensor3d.py).
 The mathematical identities are distinct from the biological hypotheses.
 All quantities below are in nm, ns, and `k_B T` as indicated.
 
+Sequence input is optional. The coarse charge baseline is computed from
+canonical residues and fixed pKa values; it is not an interface charge
+measurement. Optional ESM2 residue embeddings are separate features and
+are not inserted into the equations below as a binding-energy model.
+
 ## 1. Geometry and state
 
 Let `\(\mathbb T_L^3=(\mathbb R/L\mathbb Z)^3\)`. VHH `i` has position
