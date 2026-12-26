@@ -64,6 +64,10 @@ python -m entropy.sequence sequence.fasta --ph 7.4
 python -m entropy --dimensions 3 --vhhs 1000 --steps 500 --vhh-sequence "KKK" --receptor-sequence "DDD"
 ```
 
+The repository includes [sequence.fasta](sequence.fasta) as a clearly
+labeled synthetic example, not a real VHH. Replace it with your own FASTA
+file when running the commands; a missing FASTA path is reported explicitly.
+
 Sequence-derived charges are approximate, pH-dependent net-charge estimates
 using fixed pKa values and terminal charges, not measured effective charges
 at a binding interface. They are a baseline for the existing coarse-grained

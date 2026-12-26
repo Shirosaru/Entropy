@@ -61,10 +61,13 @@ def load_sequence(value):
 def read_records(value):
     if value.startswith(">") or "\n" in value:
         return parse_fasta(value)
-    if len(value) < 255:
-        path = Path(value)
-        if path.is_file():
-            return parse_fasta(path.read_text(encoding="utf-8"))
+    path = Path(value)
+    if path.suffix.lower() in {".fasta", ".fa", ".faa", ".fas", ".fna", ".ffn"} or "/" in value:
+        if not path.is_file():
+            raise ValueError(f"sequence file not found: {value}; provide a FASTA file or an inline amino-acid sequence")
+        return parse_fasta(path.read_text(encoding="utf-8"))
+    if len(value) < 255 and path.is_file():
+        return parse_fasta(path.read_text(encoding="utf-8"))
     return [("sequence", validate_sequence(value))]
 
 

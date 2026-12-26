@@ -30,6 +30,12 @@ class SequenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "canonical"):
             load_sequence("AXZ")
 
+    def test_missing_fasta_path_has_clear_error(self):
+        with self.assertRaisesRegex(ValueError, "sequence file not found: missing/sequence.fasta"):
+            load_sequence("missing/sequence.fasta")
+        with self.assertRaisesRegex(ValueError, "sequence file not found: missing.fasta"):
+            load_sequence("missing.fasta")
+
     def test_sequence_cli_and_simulation_integration(self):
         command = [sys.executable, "-m", "entropy.sequence", "KKK"]
         result = subprocess.run(command, capture_output=True, text=True, check=True)

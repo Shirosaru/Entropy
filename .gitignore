@@ -5,3 +5,4 @@ build/
 dist/
 /crowded.svg
 /tensors.npz
+/embeddings.npz
